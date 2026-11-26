@@ -45,6 +45,9 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   document.addEventListener('sl-cookie-change', update);
+  // Web fonts and images can move the hero button after the first check
+  window.addEventListener('load', update);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
   update();
 
   cta.addEventListener('click', () => {

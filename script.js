@@ -1,6 +1,6 @@
 //LANGUAGES
 async function loadTranslations() {
-    const response = await fetch('translations.json?v=20261126c');
+    const response = await fetch('translations.json?v=20261126d');
     return response.json();
 }
 
