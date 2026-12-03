@@ -1,5 +1,5 @@
 // Floating contact UI:
-//  - "write to us" button in the corner: opens Telegram / WhatsApp links
+//  - "write to us" button in the corner: opens the Telegram link
 //    (clicks on the links themselves are counted by tracking.js as contact_click)
 //  - phones: a "sign up" button pinned to the bottom of the screen (CSS shows it only below 600px);
 //    it appears once the first screen is scrolled past and hides while the form itself is in view
