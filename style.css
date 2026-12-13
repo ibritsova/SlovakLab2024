@@ -2904,3 +2904,18 @@ html.has-bf-bar .sl-majors-side { top: calc(var(--nav-h) + var(--bf-bar-h) + 24p
      is hidden behind the banner (messenger.js decides; --cookie-h comes from consent.js) */
   html.has-cookie-banner .sl-sticky-cta { visibility: visible; right: 16px; bottom: calc(var(--cookie-h, 0px) + 10px); }
 }
+
+/* Phone with a country code (🇺🇦 +380 / 🇸🇰 +421) in both lead forms.
+   At the end of the file so it wins over the forms' own input margins (incl. the phone rules above). */
+.sl-phone-row { display: flex; gap: 8px; margin-bottom: 18px; }
+form .sl-phone-row > select,
+form .sl-phone-row > input[type="tel"] { margin-bottom: 0; }
+form .sl-phone-row > select { width: auto; flex: 0 0 auto; padding-right: 10px; cursor: pointer; }
+form .sl-phone-row > input[type="tel"] { flex: 1 1 auto; min-width: 0; }
+.sl-trial-form .sl-phone-row { margin-bottom: 14px; }
+@media (max-width: 600px) {
+  .form-container .sl-phone-row,
+  .sl-trial-form .sl-phone-row { margin-bottom: 10px; }
+  .form-container form .sl-phone-row > select { padding: 9px 8px 9px 12px; }
+  .sl-trial-form .sl-phone-row > select { padding: 10px 8px 10px 12px; }
+}

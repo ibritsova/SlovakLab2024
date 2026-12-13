@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" />
 
   <!-- ═══ Stylesheets ═══ -->
-  <link rel="stylesheet" href="style.css?v=20261203b" />
+  <link rel="stylesheet" href="style.css?v=20261213" />
 
   <!-- Consent Mode v2: analytics and ads stay off until the visitor chooses in the cookie banner (consent.js).
        Must run before Google Tag Manager. A choice made earlier is restored from localStorage. -->
@@ -667,7 +667,14 @@
       <div class="error" id="skNameError"></div>
 
       <label for="sk-phone" id="sk-consult-phone">Телефон</label>
-      <input type="tel" id="sk-phone" name="sk-phone" placeholder="+38 (0XX) XXX XX XX">
+      <!-- Country code: a local "0…" number becomes +380… / +421… (scriptContact.js, toE164) -->
+      <div class="sl-phone-row">
+        <select class="sl-phone-code" id="sk-phone-code" name="sk-phone-code" aria-label="Код країни" data-i18n-aria-label="aria-phone-code">
+          <option value="+380" data-placeholder="50 123 4567" selected>🇺🇦 +380</option>
+          <option value="+421" data-placeholder="905 123 456">🇸🇰 +421</option>
+        </select>
+        <input type="tel" id="sk-phone" name="sk-phone" placeholder="50 123 4567">
+      </div>
       <div class="error" id="skPhoneError"></div>
 
       <fieldset class="sl-radio-group">
@@ -1385,8 +1392,8 @@
        ══════════════════════════════════ -->
   <script src="consent.js?v=20261203b"></script>
   <script src="tracking.js?v=20261203b"></script>
-  <script src="script.js?v=20261213"></script>
-  <script src="scriptContact.js?v=20261213"></script>
+  <script src="script.js?v=20261213b"></script>
+  <script src="scriptContact.js?v=20261213b"></script>
   <script src="animations.js?v=20261203b"></script>
   <script src="modals.js?v=20261203b"></script>
   <script src="promo.js?v=20261203b"></script>

@@ -36,15 +36,25 @@ function analyticsConsent() {
   return choice ? (choice.analytics ? "yes" : "no") : "not chosen";
 }
 
-// Phone in E.164 (+421…, +380…) for Google Ads enhanced conversions, or "" when the country is
-// unclear: a local "0…" number could be Slovak or Ukrainian, and a wrong guess never matches anyway.
-function toE164(phone) {
+// Phone in E.164 (+380…, +421…) for Google Ads enhanced conversions, Meta, the email and the sheet.
+// countryCode comes from the form's selector (🇺🇦 +380 / 🇸🇰 +421). Kept as typed: "+…", "00…"
+// and numbers that already start with 380 / 421 / 420; any other number is local: its leading 0
+// is dropped and the selected code added ("050 123 45 67" + "+380" → "+380501234567").
+// "" if the result can't be a phone number.
+function toE164(phone, countryCode) {
   const raw = (phone || "").trim();
   let digits = raw.replace(/\D/g, "");
   if (raw.startsWith("+")) { /* already international */ }
   else if (digits.startsWith("00")) digits = digits.slice(2);
-  else if (!/^(380\d{9}|421\d{9}|420\d{9})$/.test(digits)) return "";
+  else if (/^(380|421|420)\d{9}$/.test(digits)) { /* country code without the + */ }
+  else digits = (countryCode || "+380").replace(/\D/g, "") + digits.replace(/^0/, "");
   return /^[1-9]\d{7,14}$/.test(digits) ? "+" + digits : "";
+}
+
+// The country code picked next to a phone field ("+380" if the selector is missing)
+function phoneCode(selectId) {
+  const select = document.getElementById(selectId);
+  return (select && select.value) || "+380";
 }
 
 function newEventId() {
@@ -86,10 +96,10 @@ function logLeadToSheet(lead) {
 // The Pixel hashes email/phone in the browser before sending them.
 // Google Ads enhanced conversions: the phone goes along as user_data only with ads consent
 // (ad_user_data granted); the Google Ads tag hashes it before sending.
-function reportLead(formName, email, phone, eventId) {
+// phone: already in E.164 (toE164), or "" if it couldn't be built.
+function reportLead(formName, email, phoneE164, eventId) {
   const lead = { event: "generate_lead", form_name: formName, event_id: eventId };
   const choice = consentChoice();
-  const phoneE164 = toE164(phone);
   if (choice && choice.marketing && phoneE164) lead.user_data = { phone_number: phoneE164 };
 
   window.dataLayer = window.dataLayer || [];
@@ -98,7 +108,7 @@ function reportLead(formName, email, phone, eventId) {
   if (typeof fbq === "function") {
     const userData = {};
     if (email) userData.em = email.trim().toLowerCase();
-    const digits = (phone || "").replace(/\D/g, "");
+    const digits = (phoneE164 || "").replace(/\D/g, "");   // Meta wants the country code too
     if (digits) userData.ph = digits;
     fbq("init", META_PIXEL_ID, userData);
     // eventID lets a future Conversions API setup deduplicate this event
@@ -136,6 +146,10 @@ function validateSkConsultForm(event) {
   sendButton.disabled = true;
   sendButton.textContent = t("form-sending", "Надсилаємо…");
 
+  const phoneE164 = toE164(phone, phoneCode("sk-phone-code"));
+  // The email and the sheet show the full number, so it's clear which country to call
+  const phoneFull = phoneE164 || phoneCode("sk-phone-code") + " " + phone;
+
   const messengerInput = document.querySelector('input[name="sk-messenger"]:checked');
   const messenger = messengerInput ? messengerInput.value : "не вказано";
   const notes = document.getElementById("sk-notes").value.trim();
@@ -143,7 +157,7 @@ function validateSkConsultForm(event) {
   const params = {
     name:      name,
     email:     "",
-    phone:     phone,
+    phone:     phoneFull,
     childAge:  "",
     messenger: messenger,
     notes:     notes,
@@ -158,7 +172,7 @@ function validateSkConsultForm(event) {
 
   const eventId = newEventId();
   // Also logged when the email fails (email_sent: "no"), so no lead is lost
-  const sheetLead = { form: "consultation", event_id: eventId, name: name, phone: phone, phone_e164: toE164(phone),
+  const sheetLead = { form: "consultation", event_id: eventId, name: name, phone: phone, phone_e164: phoneE164,
                       messenger: messenger, details: notes };
 
   emailjs.send("service_jgex8hj", "template_w7m91ya", params)
@@ -166,7 +180,7 @@ function validateSkConsultForm(event) {
       console.log("SK consult lead sent successfully", response);
 
       logLeadToSheet(Object.assign({ email_sent: "yes" }, sheetLead));
-      reportLead("consultation", "", phone, eventId);
+      reportLead("consultation", "", phoneE164, eventId);
 
       document.getElementById("skConsultForm").classList.add("form-hidden");
       document.getElementById("skConsultSuccess").style.display = "block";
@@ -210,6 +224,9 @@ function validateTrialForm(event) {
   sendButton.disabled = true;
   sendButton.textContent = t("form-sending", "Надсилаємо…");
 
+  const phoneE164 = toE164(phone, phoneCode("trial-phone-code"));
+  const phoneFull = phoneE164 || phoneCode("trial-phone-code") + " " + phone;
+
   const course = document.getElementById("trial-course").value;
   const messengerInput = document.querySelector('input[name="trial-messenger"]:checked');
   const messenger = messengerInput ? messengerInput.value : "не вказано";
@@ -217,7 +234,7 @@ function validateTrialForm(event) {
   const params = {
     name:      name,
     email:     "",
-    phone:     phone,
+    phone:     phoneFull,
     childAge:  "",
     messenger: messenger,
     source:    adSource(),
@@ -229,7 +246,7 @@ function validateTrialForm(event) {
   };
 
   const eventId = newEventId();
-  const sheetLead = { form: "trial_lesson", event_id: eventId, name: name, phone: phone, phone_e164: toE164(phone),
+  const sheetLead = { form: "trial_lesson", event_id: eventId, name: name, phone: phone, phone_e164: phoneE164,
                       messenger: messenger, details: course || "" };
 
   emailjs.send("service_jgex8hj", "template_w7m91ya", params)
@@ -237,7 +254,7 @@ function validateTrialForm(event) {
       console.log("Trial lesson lead sent successfully", response);
 
       logLeadToSheet(Object.assign({ email_sent: "yes" }, sheetLead));
-      reportLead("trial_lesson", "", phone, eventId);
+      reportLead("trial_lesson", "", phoneE164, eventId);
 
       document.getElementById("trialForm").classList.add("form-hidden");
       document.getElementById("trialFormSuccess").hidden = false;
@@ -253,6 +270,16 @@ function validateTrialForm(event) {
 
 // Single event listener — no onclick needed on the button
 document.addEventListener("DOMContentLoaded", function () {
+  // The phone placeholder follows the chosen country (50 123 4567 / 905 123 456)
+  document.querySelectorAll(".sl-phone-code").forEach(function (select) {
+    const input = select.parentNode.querySelector('input[type="tel"]');
+    if (!input) return;
+    select.addEventListener("change", function () {
+      const option = select.options[select.selectedIndex];
+      if (option && option.dataset.placeholder) input.placeholder = option.dataset.placeholder;
+    });
+  });
+
   const skConsultForm = document.getElementById("skConsultForm");
   if (skConsultForm) skConsultForm.addEventListener("submit", validateSkConsultForm);
 
