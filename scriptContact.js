@@ -16,13 +16,84 @@ function adSource() {
   return parts.length ? parts.join(", ") : "прямий захід / невідомо";
 }
 
+// Every lead is also logged to a Google Sheet (date, form, gclid, consent…) for uploading
+// qualified leads to Google Ads later. Receiver: apps-script/leads-sheet.gs (deployed as a web app).
+// Paste the web app's ".../exec" URL here; empty = no logging.
+const LEADS_SHEET_URL = "https://script.google.com/macros/s/AKfycbwmFOPffeANQnb98Y2vG13uVdtLY-XH0nvqE9IAzucbdAtOVFmUCqfky39LMpBRQXym/exec";
+
+// The visitor's cookie choice (consent.js): window.slConsent, or the saved one
+function consentChoice() {
+  if (window.slConsent) return window.slConsent;
+  try { return JSON.parse(localStorage.getItem("slovaklab-consent")); } catch (e) { return null; }
+}
+// "yes" / "no" / "not chosen" (banner never answered) — shows why Google Ads may miss a lead
+function adsConsent() {
+  const choice = consentChoice();
+  return choice ? (choice.marketing ? "yes" : "no") : "not chosen";
+}
+function analyticsConsent() {
+  const choice = consentChoice();
+  return choice ? (choice.analytics ? "yes" : "no") : "not chosen";
+}
+
+// Phone in E.164 (+421…, +380…) for Google Ads enhanced conversions, or "" when the country is
+// unclear: a local "0…" number could be Slovak or Ukrainian, and a wrong guess never matches anyway.
+function toE164(phone) {
+  const raw = (phone || "").trim();
+  let digits = raw.replace(/\D/g, "");
+  if (raw.startsWith("+")) { /* already international */ }
+  else if (digits.startsWith("00")) digits = digits.slice(2);
+  else if (!/^(380\d{9}|421\d{9}|420\d{9})$/.test(digits)) return "";
+  return /^[1-9]\d{7,14}$/.test(digits) ? "+" + digits : "";
+}
+
+function newEventId() {
+  return "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+}
+
+// One row in the leads sheet. Best effort: a failure here never blocks the form.
+// text/plain + no-cors: a "simple" request, so the browser sends it without a CORS preflight.
+function logLeadToSheet(lead) {
+  if (!LEADS_SHEET_URL) return;
+  const a = typeof window.slAttribution === "function" ? window.slAttribution() : {};
+  const row = Object.assign({
+    date: new Date().toISOString(),
+    language: (window.slI18n && window.slI18n.lang) || "",
+    ads_consent: adsConsent(),
+    analytics_consent: analyticsConsent(),
+    gclid: a.gclid || "",
+    fbclid: a.fbclid || "",
+    utm_source: a.utm_source || "",
+    utm_medium: a.utm_medium || "",
+    utm_campaign: a.utm_campaign || "",
+    utm_content: a.utm_content || "",
+    utm_term: a.utm_term || "",
+    landing_page: a.landing_page || "",
+    page: location.pathname
+  }, lead);
+  try {
+    fetch(LEADS_SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(row)
+    }).catch(function () { /* logging is best effort */ });
+  } catch (e) { /* logging is best effort */ }
+}
+
 // Successful lead → GTM (GA4 / Google Ads) + Meta Pixel with advanced matching.
 // The Pixel hashes email/phone in the browser before sending them.
-function reportLead(formName, email, phone) {
-  const eventId = "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+// Google Ads enhanced conversions: the phone goes along as user_data only with ads consent
+// (ad_user_data granted); the Google Ads tag hashes it before sending.
+function reportLead(formName, email, phone, eventId) {
+  const lead = { event: "generate_lead", form_name: formName, event_id: eventId };
+  const choice = consentChoice();
+  const phoneE164 = toE164(phone);
+  if (choice && choice.marketing && phoneE164) lead.user_data = { phone_number: phoneE164 };
 
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: "generate_lead", form_name: formName, event_id: eventId });
+  window.dataLayer.push(lead);
 
   if (typeof fbq === "function") {
     const userData = {};
@@ -77,23 +148,32 @@ function validateSkConsultForm(event) {
     messenger: messenger,
     notes:     notes,
     source:    adSource(),
+    consent:   adsConsent(),
     message:   "Заявка на консультацію (блок «Навчання у Словаччині»). Бажаний месенджер: " + messenger + "." +
                (notes ? "\nКоментар: " + notes : "") +
-               "\nДжерело: " + adSource(),
+               "\nДжерело: " + adSource() +
+               "\nAds cookies: " + adsConsent(),
     level:     "не вказано"
   };
+
+  const eventId = newEventId();
+  // Also logged when the email fails (email_sent: "no"), so no lead is lost
+  const sheetLead = { form: "consultation", event_id: eventId, name: name, phone: phone, phone_e164: toE164(phone),
+                      messenger: messenger, details: notes };
 
   emailjs.send("service_jgex8hj", "template_w7m91ya", params)
     .then(function (response) {
       console.log("SK consult lead sent successfully", response);
 
-      reportLead("consultation", "", phone);
+      logLeadToSheet(Object.assign({ email_sent: "yes" }, sheetLead));
+      reportLead("consultation", "", phone, eventId);
 
       document.getElementById("skConsultForm").classList.add("form-hidden");
       document.getElementById("skConsultSuccess").style.display = "block";
     })
     .catch(function (err) {
       console.error("EmailJS error (SK consult form):", err);
+      logLeadToSheet(Object.assign({ email_sent: "no" }, sheetLead));
       sendButton.disabled = false;
       sendButton.textContent = sendLabel;
       alert(t("form-send-error", "Помилка відправки. Спробуйте ще раз або напишіть нам на email: slovakklab@gmail.com") + "\n\n" + JSON.stringify(err));
@@ -141,22 +221,30 @@ function validateTrialForm(event) {
     childAge:  "",
     messenger: messenger,
     source:    adSource(),
+    consent:   adsConsent(),
     message:   "Заявка на пробний урок (сторінка курсів). Бажаний месенджер: " + messenger + "." +
-               "\nДжерело: " + adSource(),
+               "\nДжерело: " + adSource() +
+               "\nAds cookies: " + adsConsent(),
     level:     course || "не вказано"
   };
+
+  const eventId = newEventId();
+  const sheetLead = { form: "trial_lesson", event_id: eventId, name: name, phone: phone, phone_e164: toE164(phone),
+                      messenger: messenger, details: course || "" };
 
   emailjs.send("service_jgex8hj", "template_w7m91ya", params)
     .then(function (response) {
       console.log("Trial lesson lead sent successfully", response);
 
-      reportLead("trial_lesson", "", phone);
+      logLeadToSheet(Object.assign({ email_sent: "yes" }, sheetLead));
+      reportLead("trial_lesson", "", phone, eventId);
 
       document.getElementById("trialForm").classList.add("form-hidden");
       document.getElementById("trialFormSuccess").hidden = false;
     })
     .catch(function (err) {
       console.error("EmailJS error (trial form):", err);
+      logLeadToSheet(Object.assign({ email_sent: "no" }, sheetLead));
       sendButton.disabled = false;
       sendButton.textContent = sendLabel;
       alert(t("form-send-error", "Помилка відправки. Спробуйте ще раз або напишіть нам на email: slovakklab@gmail.com") + "\n\n" + JSON.stringify(err));

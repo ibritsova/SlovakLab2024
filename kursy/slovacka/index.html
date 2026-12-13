@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Курси словацької мови — SlovakLab</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://slovaklab.com/courses.html" />
+  <!-- Google Ads final URL: forwards to the courses page.
+       GitHub Pages can't send a 301, so this page forwards instantly. It keeps ?utm_…/gclid/fbclid
+       and the visitor's ?lang=…; without ?lang it opens the Ukrainian version. -->
+  <script>
+    (function () {
+      var query = new URLSearchParams(location.search);
+      if (!query.get('lang')) query.set('lang', 'ukr');
+      location.replace('/courses.html?' + query.toString());
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/courses.html?lang=ukr" /></noscript>
+  <style>body { margin: 0; background: #0a0a0a; }</style>
+</head>
+
+<body>
+  <noscript><a href="/courses.html?lang=ukr" style="color:#70befa;font:16px sans-serif;display:block;padding:24px">Курси словацької мови → slovaklab.com</a></noscript>
+</body>
+
+</html>

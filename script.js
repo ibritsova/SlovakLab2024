@@ -6,6 +6,7 @@ async function loadTranslations() {
 
 const LANG_STORAGE_KEY = 'slovaklab-lang';
 const HTML_LANG = { ukr: 'uk', ru: 'ru' };
+const LANG_ALIASES = { uk: 'ukr', ua: 'ukr' };
 const I18N_ATTRS = ['placeholder', 'alt', 'aria-label', 'title', 'href', 'download'];
 
 function applyTranslations(translations, language) {
@@ -47,7 +48,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     let savedLanguage = null;
     try { savedLanguage = localStorage.getItem(LANG_STORAGE_KEY); } catch (e) { /* storage unavailable */ }
     // ?lang=ru in the link (e.g. ads for Russian keywords) wins and is remembered for the next pages
-    const urlLang = new URLSearchParams(location.search).get('lang');
+    // ?lang=uk (the standard code) and ?lang=ua mean Ukrainian too
+    let urlLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    urlLang = LANG_ALIASES[urlLang] || urlLang;
     if (urlLang && translations[urlLang]) {
         savedLanguage = urlLang;
         try { localStorage.setItem(LANG_STORAGE_KEY, urlLang); } catch (e) { /* storage unavailable */ }

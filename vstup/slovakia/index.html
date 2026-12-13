@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вступ до університетів Словаччини — SlovakLab</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://slovaklab.com/" />
+  <!-- Google Ads final URL: forwards to the "how admission works" section of the home page.
+       GitHub Pages can't send a 301, so this page forwards instantly. It keeps ?utm_…/gclid/fbclid
+       and the visitor's ?lang=…; without ?lang it opens the Ukrainian version. -->
+  <script>
+    (function () {
+      var query = new URLSearchParams(location.search);
+      if (!query.get('lang')) query.set('lang', 'ukr');
+      location.replace('/?' + query.toString() + '#target-section-sk-process');
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/?lang=ukr#target-section-sk-process" /></noscript>
+  <style>body { margin: 0; background: #0a0a0a; }</style>
+</head>
+
+<body>
+  <noscript><a href="/?lang=ukr#target-section-sk-process" style="color:#70befa;font:16px sans-serif;display:block;padding:24px">Вступ до університетів Словаччини → slovaklab.com</a></noscript>
+</body>
+
+</html>
