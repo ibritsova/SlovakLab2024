@@ -62,7 +62,8 @@
     }
     // Services & prices PDF
     if (/\.pdf($|\?)/i.test(href)) {
-      window.slTrack('pdf_download', { file_name: href.split('/').pop() });
+      window.slTrack('pdf_download', { file_name: href.split('/').pop() },
+        ['trackCustom', 'GuideDownload', { content_name: href.split('/').pop() }]);
       return;
     }
     const channel = contactChannel(href);
@@ -97,7 +98,8 @@
       }
       if (started[id]) return;
       started[id] = true;
-      window.slTrack('form_start', { form_name: FORMS[id] });
+      window.slTrack('form_start', { form_name: FORMS[id] },
+        ['trackCustom', 'FormStart', { content_name: FORMS[id] }]);
     });
   });
   const leadSent = () => (window.dataLayer || []).some(item => item && item.event === 'generate_lead');

@@ -21,6 +21,7 @@
     else dialog.setAttribute('open', '');
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'course_details_open', course: dialog.id.replace('modal-', '') });
+    if (typeof fbq === 'function') fbq('trackCustom', 'CourseDetails', { content_name: dialog.id.replace('modal-', '') });
   };
   const hide = dialog => {
     if (!dialog.open) return;
