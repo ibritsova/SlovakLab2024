@@ -92,6 +92,10 @@
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     // No data goes to Meta until the visitor allows ads cookies (consent.js grants it)
     fbq('consent', window.slConsent && window.slConsent.marketing ? 'grant' : 'revoke');
+    // No extra PageView when a pop-up changes the URL hash (modals.js), and no automatic
+    // button-click events: only the events the site sends itself
+    fbq.disablePushState = true;
+    fbq('set', 'autoConfig', false, '835435028872316');
     fbq('init', '835435028872316');
     fbq('track', 'PageView');
   </script>
