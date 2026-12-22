@@ -61,6 +61,26 @@ function newEventId() {
   return "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
 }
 
+// Browser identifiers for Meta Conversions API (the sheet's script sends the lead to Meta from
+// the server too, with the same event_id as the Pixel's Lead, so Meta counts it once).
+// Only with ads consent. fbc: the Pixel's _fbc cookie, else built from the fbclid of the ad click
+// (this page's URL, or the one tracking.js remembered, with the time it was first seen).
+function metaBrowserData() {
+  if (adsConsent() !== "yes") return {};
+  const cookie = name => {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  };
+  let fbc = cookie("_fbc");
+  if (!fbc) {
+    const click = new URLSearchParams(location.search).get("fbclid");
+    const a = typeof window.slAttribution === "function" ? window.slAttribution() : {};
+    if (click) fbc = "fb.1." + Date.now() + "." + click;
+    else if (a.fbclid) fbc = "fb.1." + (Date.parse(a.first_seen) || Date.now()) + "." + a.fbclid;
+  }
+  return { user_agent: navigator.userAgent, fbp: cookie("_fbp"), fbc: fbc };
+}
+
 // One row in the leads sheet. Best effort: a failure here never blocks the form.
 // text/plain + no-cors: a "simple" request, so the browser sends it without a CORS preflight.
 function logLeadToSheet(lead) {
@@ -80,7 +100,7 @@ function logLeadToSheet(lead) {
     utm_term: a.utm_term || "",
     landing_page: a.landing_page || "",
     page: location.pathname
-  }, lead);
+  }, metaBrowserData(), lead);
   try {
     fetch(LEADS_SHEET_URL, {
       method: "POST",

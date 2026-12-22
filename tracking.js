@@ -15,7 +15,7 @@
     const found = {};
     PARAMS.forEach(key => {
       const value = query.get(key);
-      if (value) found[key] = value.slice(0, 200);
+      if (value) found[key] = value.slice(0, 500);
     });
     if (Object.keys(found).length) {
       found.landing_page = window.location.pathname;
