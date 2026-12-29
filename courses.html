@@ -121,14 +121,16 @@
       "url": "https://slovaklab.com/courses.html#target-section-beginner",
       "provider": {
         "@type": "EducationalOrganization",
+        "@id": "https://slovaklab.com/#organization",
         "name": "SlovakLab",
-        "sameAs": "https://slovaklab.com/"
+        "url": "https://slovaklab.com/"
       },
-      "educationalLevel": "Beginner",
+      "educationalLevel": "Beginner (A1–A2, CEFR)",
       "inLanguage": [
         "uk",
         "sk"
       ],
+      "teaches": "Словацька мова з нуля: базова лексика, основна граматика, щоденні фрази, вимова, прості речення",
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": "Online",
@@ -139,13 +141,65 @@
           "repeatCount": 13
         }
       },
-      "offers": {
-        "@type": "Offer",
-        "category": "Paid",
-        "price": "50",
-        "priceCurrency": "EUR",
-        "description": "Групові заняття: 50€ за 8 занять"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Групові заняття",
+          "category": "Paid",
+          "price": "50",
+          "priceCurrency": "EUR",
+          "description": "Група до 6 осіб: 50€ за 8 занять по 90 хв (6,25€ за заняття). Запис усіх уроків.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 50,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 8,
+              "unitText": "занять"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Парні заняття",
+          "category": "Paid",
+          "price": "75",
+          "priceCurrency": "EUR",
+          "description": "Заняття вдвох: 75€ за 8 занять по 90 хв (9,38€ за заняття), гнучкий графік.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 75,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 8,
+              "unitText": "занять"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Індивідуальні заняття",
+          "category": "Paid",
+          "price": "15",
+          "priceCurrency": "EUR",
+          "description": "15€ за урок 60 хв, без абонементу — оплата за кожен урок.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 15,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "урок"
+            }
+          }
+        }
+      ]
     },
     {
       "@context": "https://schema.org",
@@ -155,14 +209,17 @@
       "url": "https://slovaklab.com/courses.html#target-section-intermediate",
       "provider": {
         "@type": "EducationalOrganization",
+        "@id": "https://slovaklab.com/#organization",
         "name": "SlovakLab",
-        "sameAs": "https://slovaklab.com/"
+        "url": "https://slovaklab.com/"
       },
-      "educationalLevel": "Intermediate",
+      "educationalLevel": "Intermediate (B1–B2, CEFR)",
       "inLanguage": [
         "uk",
         "sk"
       ],
+      "teaches": "Складніша граматика, ширший словниковий запас, розмовна практика, культура Словаччини",
+      "coursePrerequisites": "Базові знання словацької мови",
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": "Online",
@@ -173,13 +230,65 @@
           "repeatCount": 26
         }
       },
-      "offers": {
-        "@type": "Offer",
-        "category": "Paid",
-        "price": "50",
-        "priceCurrency": "EUR",
-        "description": "Групові заняття: 50€ за 8 занять"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Групові заняття",
+          "category": "Paid",
+          "price": "50",
+          "priceCurrency": "EUR",
+          "description": "Група до 6 осіб: 50€ за 8 занять по 90 хв (6,25€ за заняття). Запис усіх уроків.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 50,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 8,
+              "unitText": "занять"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Парні заняття",
+          "category": "Paid",
+          "price": "75",
+          "priceCurrency": "EUR",
+          "description": "Заняття вдвох: 75€ за 8 занять по 90 хв (9,38€ за заняття), гнучкий графік.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 75,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 8,
+              "unitText": "занять"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Індивідуальні заняття",
+          "category": "Paid",
+          "price": "15",
+          "priceCurrency": "EUR",
+          "description": "15€ за урок 60 хв, без абонементу — оплата за кожен урок.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 15,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "урок"
+            }
+          }
+        }
+      ]
     },
     {
       "@context": "https://schema.org",
@@ -189,14 +298,17 @@
       "url": "https://slovaklab.com/courses.html#target-section-advanced",
       "provider": {
         "@type": "EducationalOrganization",
+        "@id": "https://slovaklab.com/#organization",
         "name": "SlovakLab",
-        "sameAs": "https://slovaklab.com/"
+        "url": "https://slovaklab.com/"
       },
-      "educationalLevel": "Advanced",
+      "educationalLevel": "Advanced (C1–C2, CEFR)",
       "inLanguage": [
         "uk",
         "sk"
       ],
+      "teaches": "Складна граматика, ідіоми, сленг, скорочення, обговорення культури та актуальних подій",
+      "coursePrerequisites": "Добре володіння словацькою мовою",
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": "Online",
@@ -207,13 +319,65 @@
           "repeatCount": 52
         }
       },
-      "offers": {
-        "@type": "Offer",
-        "category": "Paid",
-        "price": "50",
-        "priceCurrency": "EUR",
-        "description": "Групові заняття: 50€ за 8 занять"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Групові заняття",
+          "category": "Paid",
+          "price": "50",
+          "priceCurrency": "EUR",
+          "description": "Група до 6 осіб: 50€ за 8 занять по 90 хв (6,25€ за заняття). Запис усіх уроків.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 50,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 8,
+              "unitText": "занять"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Парні заняття",
+          "category": "Paid",
+          "price": "75",
+          "priceCurrency": "EUR",
+          "description": "Заняття вдвох: 75€ за 8 занять по 90 хв (9,38€ за заняття), гнучкий графік.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 75,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 8,
+              "unitText": "занять"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Індивідуальні заняття",
+          "category": "Paid",
+          "price": "15",
+          "priceCurrency": "EUR",
+          "description": "15€ за урок 60 хв, без абонементу — оплата за кожен урок.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 15,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "урок"
+            }
+          }
+        }
+      ]
     },
     {
       "@context": "https://schema.org",
@@ -223,14 +387,17 @@
       "url": "https://slovaklab.com/courses.html#target-section-speaking",
       "provider": {
         "@type": "EducationalOrganization",
+        "@id": "https://slovaklab.com/#organization",
         "name": "SlovakLab",
-        "sameAs": "https://slovaklab.com/"
+        "url": "https://slovaklab.com/"
       },
-      "educationalLevel": "Intermediate",
+      "educationalLevel": "Intermediate (B1+, CEFR)",
       "inLanguage": [
         "uk",
         "sk"
       ],
+      "teaches": "Розмовна словацька: бесіди на різні теми, побутова мова, фільми й серіали",
+      "coursePrerequisites": "Добре володіння словацькою мовою",
       "hasCourseInstance": {
         "@type": "CourseInstance",
         "courseMode": "Online",
@@ -240,13 +407,27 @@
           "repeatFrequency": "Weekly"
         }
       },
-      "offers": {
-        "@type": "Offer",
-        "category": "Paid",
-        "price": "50",
-        "priceCurrency": "EUR",
-        "description": "Групові заняття: 50€ за 8 занять"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Групові заняття",
+          "category": "Paid",
+          "price": "50",
+          "priceCurrency": "EUR",
+          "description": "Група до 6 осіб: 50€ за 8 занять по 90 хв (6,25€ за заняття). Запис усіх уроків.",
+          "url": "https://slovaklab.com/#prices",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 50,
+            "priceCurrency": "EUR",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 8,
+              "unitText": "занять"
+            }
+          }
+        }
+      ]
     }
   ]
   </script>
@@ -807,7 +988,7 @@
        ══════════════════════════════════ -->
   <script src="consent.js?v=20261203b"></script>
   <script src="tracking.js?v=20261222b"></script>
-  <script src="script.js?v=20261229"></script>
+  <script src="script.js?v=20261229b"></script>
   <script src="scriptContact.js?v=20261222"></script>
   <script src="animations.js?v=20261229"></script>
   <script src="modals.js?v=20261222"></script>

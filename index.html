@@ -122,13 +122,103 @@
       "url": "https://slovaklab.com/",
       "logo": "https://slovaklab.com/my-favicon/web-app-manifest-512x512.png",
       "image": "https://slovaklab.com/og-image.jpg",
-      "description": "Онлайн-курси словацької мови для майбутніх вступників з України: підготовка до рівня B1–C1 і супровід вступу до державних вишів Словаччини.",
+      "description": "Онлайн-курси словацької мови для майбутніх вступників з України: підготовка до рівня B1–C1 і супровід вступу до державних вишів Словаччини — від вибору вишу й документів до поселення в гуртожиток.",
       "email": "slovakklab@gmail.com",
       "knowsLanguage": [
         "uk",
         "sk",
+        "ru",
         "en"
       ],
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Україна"
+        },
+        {
+          "@type": "Country",
+          "name": "Словаччина"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Ірина Бріцова",
+        "jobTitle": "Засновниця"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "slovakklab@gmail.com",
+        "url": "https://slovaklab.com/#target-section-apply",
+        "availableLanguage": [
+          "uk",
+          "ru",
+          "sk"
+        ]
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Заняття словацькою мовою онлайн",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Групові заняття",
+            "category": "Paid",
+            "price": "50",
+            "priceCurrency": "EUR",
+            "description": "Група до 6 осіб: 50€ за 8 занять по 90 хв (6,25€ за заняття). Запис усіх уроків.",
+            "url": "https://slovaklab.com/#prices",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 50,
+              "priceCurrency": "EUR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 8,
+                "unitText": "занять"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Парні заняття",
+            "category": "Paid",
+            "price": "75",
+            "priceCurrency": "EUR",
+            "description": "Заняття вдвох: 75€ за 8 занять по 90 хв (9,38€ за заняття), гнучкий графік.",
+            "url": "https://slovaklab.com/#prices",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 75,
+              "priceCurrency": "EUR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 8,
+                "unitText": "занять"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Індивідуальні заняття",
+            "category": "Paid",
+            "price": "15",
+            "priceCurrency": "EUR",
+            "description": "15€ за урок 60 хв, без абонементу — оплата за кожен урок.",
+            "url": "https://slovaklab.com/#prices",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 15,
+              "priceCurrency": "EUR",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "урок"
+              }
+            }
+          }
+        ]
+      },
       "sameAs": [
         "https://www.instagram.com/slovaklab",
         "https://t.me/slovaklab"
@@ -139,7 +229,10 @@
       "@type": "WebSite",
       "name": "SlovakLab",
       "url": "https://slovaklab.com/",
-      "inLanguage": "uk",
+      "inLanguage": [
+        "uk",
+        "ru"
+      ],
       "publisher": {
         "@id": "https://slovaklab.com/#organization"
       }
@@ -177,7 +270,7 @@
           "name": "Скільки триває урок?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Урок триває 90 хвилин."
+            "text": "Групові та парні уроки тривають 90 хвилин, індивідуальні — 60 хвилин."
           }
         },
         {
@@ -1240,7 +1333,7 @@
       </details>
       <details class="sl-faq-item" name="faq">
         <summary><span id="question4">Скільки триває урок?</span></summary>
-        <div class="sl-faq-answer"><span id="answer4">Урок триває 90 хвилин.</span></div>
+        <div class="sl-faq-answer"><span id="answer4">Групові та парні уроки тривають 90 хвилин, індивідуальні — 60 хвилин.</span></div>
       </details>
       <details class="sl-faq-item" name="faq">
         <summary><span id="question5">Який спосіб оплати за заняття?</span></summary>
@@ -1331,7 +1424,7 @@
        ══════════════════════════════════ -->
   <script src="consent.js?v=20261203b"></script>
   <script src="tracking.js?v=20261222b"></script>
-  <script src="script.js?v=20261229"></script>
+  <script src="script.js?v=20261229b"></script>
   <script src="scriptContact.js?v=20261222"></script>
   <script src="animations.js?v=20261229"></script>
   <script src="modals.js?v=20261222"></script>
